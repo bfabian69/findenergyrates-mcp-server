@@ -184,7 +184,7 @@ async def health() -> JSONResponse:
         )
     except Exception as exc:
         log.exception("health check failed")
-        return JSONResponse({"status": "error", "detail": str(exc)}, status_code=503)
+        return JSONResponse({"status": "error", "detail": type(exc).__name__}, status_code=503)
 
 
 async def _send_method_not_allowed(send) -> None:
