@@ -1,0 +1,105 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.findenergyrates/electricity-rates",
+  "title": "FindEnergyRates Electricity Rates",
+  "description": "Free US electricity rates: compare current plans, check a quoted rate, find your utility. Read-only.",
+  "websiteUrl": "https://findenergyrates.com/developers/mcp",
+  "version": "1.6.3",
+  "icons": [
+    {
+      "src": "https://findenergyrates.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://findenergyrates.com/mcp/public"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "com.findenergyrates": {
+        "tools": [
+          "electricity_search_plans",
+          "electricity_get_price_to_compare",
+          "electricity_find_utility_by_zip",
+          "electricity_list_utilities",
+          "electricity_about",
+          "electricity_compare_my_plan",
+          "electricity_estimate_annual_cost"
+        ],
+        "auth": "none",
+        "commercialContact": "support@findenergyrates.com",
+        "publicEndpoint": {
+          "url": "https://findenergyrates.com/mcp/public",
+          "auth": "none",
+          "tools": [
+            "electricity_search_plans",
+            "electricity_get_price_to_compare",
+            "electricity_find_utility_by_zip",
+            "electricity_list_utilities",
+            "electricity_about",
+            "electricity_compare_my_plan",
+            "electricity_estimate_annual_cost"
+          ],
+          "limits": "20 tool calls per minute and 300 per day per address; HTTP 429 past that"
+        },
+        "readOnly": true,
+        "releaseNotes": {
+          "version": "1.6.3",
+          "changes": [
+            "Supplier names (1.6.3): supplier_display_name covers every state, from the same shared file (every supplier_name served on 2026-12-08, 164 names, each mapped by the website's own rule): legal suffixes and 'd/b/a' are dropped as the website drops them ('Direct Energy Services, LLC' shows as 'Direct Energy').",
+            "Supplier names (1.6.2): every plan carries supplier_display_name, the supplier's own spelling from the name file the website uses (Texas files in capitals: 'CIRRO ENERGY' shows as 'Cirro Energy', 'TRIEAGLE ENERGY LP' as 'TriEagle Energy'); supplier_name stays the name as filed. destination_label uses the display name.",
+            "Utility names (1.6.1): a real utility in the state's ZIP map that we hold no plans (search) or no price to compare (price to compare) for returns status no_data_for_scope with reason utility_not_held, matched_utility, and no candidates (Central Hudson, NYSEG and RG&E in New York); it was needs_utility listing other utilities. needs_utility stays for a name that matches no utility there.",
+            "Search (1.6.0, method 2026-12-07.1): plans that do not hold their price (variable, indexed, time-of-use, a term of 3 months or less, or a rate type we can't tell) are in rate_change_plans; a 4-11-month plan stays in plans with its renewal note. Only a plan in plans can lead. 'Nights', 'weekends' and 'days' in a plan name mark time-of-use. When no plan holds its price, the message says so.",
+            "Usage shape (1.6.0): a plan whose 500/1,000/2,000 kWh averages could not come from a flat rate plus a fixed charge (tolerance 0.5 cents, the website's rule) is in bill_credit_plans with the bill-credit plans, never in plans; for example a plan that charges more below a usage.",
+            "Every plan (1.6.0): rate_type follows the plan view's own fixed/variable where the name says no more (it was guessed from the term), and new fields link_basis (proven, unverified or wrong) and destination_label (where an unproven sign-up link goes; null when proven)."
+          ]
+        },
+        "toolParams": {
+          "electricity_search_plans": [
+            "state",
+            "utility",
+            "term_months",
+            "green",
+            "usage_kwh",
+            "sort"
+          ],
+          "electricity_get_price_to_compare": [
+            "state",
+            "utility"
+          ],
+          "electricity_find_utility_by_zip": [
+            "zip"
+          ],
+          "electricity_list_utilities": [
+            "state"
+          ],
+          "electricity_about": [],
+          "electricity_compare_my_plan": [
+            "state",
+            "utility",
+            "current_rate_cents",
+            "usage_kwh",
+            "current_monthly_fee_dollars",
+            "term_months"
+          ],
+          "electricity_estimate_annual_cost": [
+            "state",
+            "utility",
+            "monthly_kwh",
+            "annual_kwh",
+            "usage_kwh",
+            "term_months",
+            "include_short_terms",
+            "detail"
+          ]
+        }
+      }
+    }
+  }
+}

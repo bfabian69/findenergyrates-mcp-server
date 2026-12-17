@@ -1,0 +1,8 @@
+mcp>=1.9.0,<2.0.0
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.30.0,<1.0.0
+starlette>=0.40.0
+psycopg[binary]>=3.2.0,<4.0.0
+psycopg_pool>=3.2.0,<4.0.0
+python-dotenv>=1.0.0
+rich>=13.0.0
